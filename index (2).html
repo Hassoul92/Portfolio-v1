@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yassine Belakoul — Portfolio BTS SIO SISR</title>
+  <meta name="claude:search" content="Portfolio scolaire d'un étudiant en BTS SIO option SISR, au style console de terminal sombre avec un thème clair. On y parcourt le parcours, les stages, les fiches de réalisations filtrables, les compétences, une veille technologique sur Anthropic et Claude avec une frise interactive, et un formulaire de contact. Un mini-terminal permet de naviguer avec des commandes.">
+  <meta name="description" content="Portfolio de Yassine Belakoul, étudiant en BTS SIO option SISR (session 2027) : parcours, stages, réalisations, compétences, veille technologique et tableau de synthèse E5.">
+  <meta name="author" content="Yassine Belakoul">
+  <meta name="theme-color" content="#0b1016">
+  <meta property="og:title" content="Yassine Belakoul — Portfolio BTS SIO SISR">
+  <meta property="og:description" content="Administration systèmes, réseaux et cybersécurité.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Polices : JetBrains Mono (titres / console) + IBM Plex Sans (textes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Applique le thème mémorisé AVANT l'affichage (évite un « flash » de couleurs) -->
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) { /* localStorage indisponible : on garde le thème sombre */ }
+  </script>
+</head>
+<body>
+  <!-- Lien d'évitement : visible au clavier, il saute la navigation -->
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- Barre de progression de lecture (décorative) -->
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <!-- ===================== EN-TÊTE / NAVIGATION ===================== -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="brand" href="#accueil"><span class="prompt">yb@sio</span><span class="brand-sep">:~$</span></a>
+
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="burger-lines" aria-hidden="true"></span>
+        <span class="sr-only">Ouvrir le menu</span>
+      </button>
+
+      <ul class="menu" id="menu">
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#stages">Stages</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#veille">Veille</a></li>
+        <li><a href="#synthese">Synthèse E5</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☀</span>
+        <span class="theme-label">Thème clair</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <!-- ===================== 1. ACCUEIL ===================== -->
+    <section id="accueil" class="hero" aria-labelledby="hero-nom">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="mono muted" id="hero-statut">Étudiant BTS SIO SISR — 2e année</p>
+          <h1 id="hero-nom">Yassine Belakoul</h1>
+          <p class="hero-titre" id="hero-titre"></p>
+          <p class="typed mono" aria-live="off">
+            <span class="typed-prompt" aria-hidden="true">$</span>
+            <span id="hero-accroche"></span><span class="caret" aria-hidden="true"></span>
+          </p>
+          <p class="mono muted small" id="hero-lieu"></p>
+          <div class="hero-actions" id="hero-actions"></div>
+        </div>
+        <div class="hero-photo" id="hero-photo" aria-hidden="true"></div>
+      </div>
+
+      <!-- Contenu de secours si JavaScript est désactivé -->
+      <noscript>
+        <div class="card noscript">
+          <p><strong>Yassine Belakoul</strong> — Étudiant en BTS SIO option SISR (session 2027), Lycée Charles de Foucauld.</p>
+          <p>Le contenu détaillé de ce portfolio s'affiche avec JavaScript. Sans JavaScript :</p>
+          <ul>
+            <li><a href="CV_Belakoul_Yassine.pdf">Télécharger mon CV (PDF)</a></li>
+            <li>E-mail : <a href="mailto:yassine.belakoul.pro@gmail.com">yassine.belakoul.pro@gmail.com</a></li>
+          </ul>
+        </div>
+      </noscript>
+
+      <!-- Mini-terminal -->
+      <div class="terminal" id="terminal">
+        <div class="terminal-bar" aria-hidden="true">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="terminal-title mono">console — tape « help »</span>
+        </div>
+        <div class="terminal-out mono" id="terminal-out" role="log" aria-live="polite" aria-label="Sortie du terminal"></div>
+        <form class="terminal-in mono" id="terminal-form" autocomplete="off">
+          <label for="terminal-input" class="terminal-ps1">yb@sio:~$</label>
+          <input id="terminal-input" type="text" spellcheck="false" autocapitalize="off" aria-describedby="terminal-aide">
+          <span id="terminal-aide" class="sr-only">Commandes : help, whoami, cd et un nom de section, ls realisations, cat cv, clear.</span>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== 2. PARCOURS ===================== -->
+    <section id="parcours" class="section reveal" aria-labelledby="t-parcours">
+      <h2 id="t-parcours"><span class="h-prefix" aria-hidden="true">01.</span> Parcours</h2>
+      <ol class="timeline" id="parcours-formations"></ol>
+      <h3 class="sub">Autres expériences</h3>
+      <p class="muted">Emplois sans lien direct avec l'informatique, qui m'ont fait développer des savoir-être.</p>
+      <div class="grid-3" id="parcours-autres"></div>
+    </section>
+
+    <!-- ===================== 3. STAGES ===================== -->
+    <section id="stages" class="section reveal" aria-labelledby="t-stages">
+      <h2 id="t-stages"><span class="h-prefix" aria-hidden="true">02.</span> Stages</h2>
+      <div class="grid-2" id="stages-liste"></div>
+    </section>
+
+    <!-- ===================== 4. RÉALISATIONS ===================== -->
+    <section id="realisations" class="section reveal" aria-labelledby="t-real">
+      <h2 id="t-real"><span class="h-prefix" aria-hidden="true">03.</span> Réalisations</h2>
+      <div class="filters" id="real-filtres" role="group" aria-label="Filtrer les réalisations par catégorie"></div>
+      <p class="sr-only" id="real-compte" aria-live="polite"></p>
+      <div class="grid-3" id="real-liste"></div>
+    </section>
+
+    <!-- Fenêtre modale des réalisations (élément <dialog> natif) -->
+    <dialog class="modal" id="modal" aria-labelledby="modal-titre">
+      <div class="modal-head">
+        <h3 id="modal-titre"></h3>
+        <button type="button" class="btn-icon" id="modal-fermer" aria-label="Fermer la fiche">✕</button>
+      </div>
+      <div class="modal-body" id="modal-corps"></div>
+    </dialog>
+
+    <!-- ===================== 5. COMPÉTENCES ===================== -->
+    <section id="competences" class="section reveal" aria-labelledby="t-comp">
+      <h2 id="t-comp"><span class="h-prefix" aria-hidden="true">04.</span> Compétences</h2>
+      <p class="muted legend mono">Niveaux : <span class="lvl-key">Notions</span> · <span class="lvl-key">Pratique</span> · <span class="lvl-key">Maîtrise</span></p>
+      <div class="grid-3" id="comp-domaines"></div>
+      <div class="grid-2 comp-extra">
+        <div class="card"><h3>Langues</h3><ul class="plain" id="comp-langues"></ul></div>
+        <div class="card"><h3>Savoir-être</h3><ul class="tags" id="comp-savoir"></ul></div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. VEILLE ===================== -->
+    <section id="veille" class="section reveal" aria-labelledby="t-veille">
+      <h2 id="t-veille"><span class="h-prefix" aria-hidden="true">05.</span> Veille technologique : Anthropic et Claude</h2>
+      <div class="card question" id="veille-question"></div>
+
+      <h3 class="sub">Ma méthode de veille</h3>
+      <div class="grid-2" id="veille-methode"></div>
+
+      <h3 class="sub">Frise chronologique</h3>
+      <p class="muted small">Clique sur un événement pour voir le résumé et la source. <span class="badge b-fait">Fait</span> = déjà réalisé, <span class="badge b-annonce">Annonce</span> = promesse de l'entreprise.</p>
+      <div class="filters" id="frise-filtres" role="group" aria-label="Filtrer la frise par catégorie"></div>
+      <ol class="frise" id="frise"></ol>
+
+      <h3 class="sub">Fiches thématiques</h3>
+      <p class="muted small"><span class="badge b-fait">Fait</span> <span class="badge b-annonce">Annonce</span> <span class="badge b-analyse">Analyse</span> (mon avis)</p>
+      <div class="fiches" id="veille-fiches"></div>
+
+      <h3 class="sub">Relevés datés</h3>
+      <div id="veille-releves"></div>
+
+      <h3 class="sub">Synthèse personnelle et conclusion</h3>
+      <div class="card" id="veille-conclusion"></div>
+
+      <details class="biblio">
+        <summary><h3 class="sub inline">Bibliographie</h3></summary>
+        <ol id="veille-biblio"></ol>
+      </details>
+    </section>
+
+    <!-- ===================== 7. TABLEAU DE SYNTHÈSE E5 ===================== -->
+    <section id="synthese" class="section reveal" aria-labelledby="t-synth">
+      <h2 id="t-synth"><span class="h-prefix" aria-hidden="true">06.</span> Tableau de synthèse E5</h2>
+      <p class="muted">Document officiel de l'épreuve E5 « Support et mise à disposition de services informatiques » : il récapitule mes réalisations professionnelles et les compétences mobilisées.</p>
+      <div id="synthese-zone"></div>
+    </section>
+
+    <!-- ===================== 8. CONTACT ===================== -->
+    <section id="contact" class="section reveal" aria-labelledby="t-contact">
+      <h2 id="t-contact"><span class="h-prefix" aria-hidden="true">07.</span> Contact</h2>
+      <div class="grid-2">
+        <div class="card" id="contact-infos"></div>
+        <form class="card form" id="contact-form" action="mailto:yassine.belakoul.pro@gmail.com" method="post" enctype="text/plain">
+          <h3>Écrire un message</h3>
+          <p class="muted small">Le bouton ouvre votre logiciel de messagerie. Aucune donnée n'est stockée par ce site.</p>
+          <label for="f-nom">Nom</label>
+          <input id="f-nom" name="nom" type="text" required autocomplete="name">
+          <label for="f-objet">Objet</label>
+          <input id="f-objet" name="objet" type="text" required>
+          <label for="f-message">Message</label>
+          <textarea id="f-message" name="message" rows="5" required></textarea>
+          <button class="btn btn-primary" type="submit">Ouvrir ma messagerie</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="mono small">© <span id="annee">2026</span> Yassine Belakoul — BTS SIO SISR, Lycée Charles de Foucauld (Paris)</p>
+    <p class="mono small muted">Site statique : HTML, CSS et JavaScript, hébergé sur GitHub Pages.</p>
+  </footer>
+
+  <!-- Bouton retour en haut -->
+  <a href="#accueil" class="to-top" id="to-top" aria-label="Retour en haut de la page">↑</a>
+
+  <!-- Message éphémère (copie e-mail, easter egg…) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Données (modifiables sans toucher au code) puis script principal -->
+  <script src="profil.js"></script>
+  <script src="parcours.js"></script>
+  <script src="stages.js"></script>
+  <script src="realisations.js"></script>
+  <script src="competences.js"></script>
+  <script src="veille.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
